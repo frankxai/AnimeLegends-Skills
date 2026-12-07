@@ -16,7 +16,7 @@ an outside judge showing it works.
 
 **All skill bodies live outside the auto-loaded catalog**, at:
 
-    C:\Users\frank\.claude\skills-vendor\pstack\skills\<name>\SKILL.md
+    ${SKILLS_VENDOR:-$HOME/.claude/skills-vendor}/pstack/skills/<name>/SKILL.md
 
 Read the file when the task matches. Do not guess at the content.
 
