@@ -51,7 +51,7 @@ A negative case you tried and passed is worth more than ten positive cases.
 
 Every completion claim carries four parts:
 
-```
+```text
 Claim:    <what is now true>
 Judge:    <rung number> - <the exact command, test, or measurement>
 Result:   <the actual output, trimmed>

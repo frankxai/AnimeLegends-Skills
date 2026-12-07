@@ -67,7 +67,7 @@ branch, publish, deploy, delete data, or touch credentials. Those become one lin
 
 One batch, not a drip:
 
-```
+```text
 DONE      <units passed, with judge rungs>
 CHANGED   <files, one line each>
 BLOCKED   <the decisions needed, each with a recommendation>
