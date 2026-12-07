@@ -39,12 +39,19 @@ iwr -useb https://raw.githubusercontent.com/frankxai/AnimeLegends-Skills/main/in
 git clone https://github.com/frankxai/AnimeLegends-Skills ~/AnimeLegends-Skills
 cd ~/AnimeLegends-Skills
 
-# macOS / Linux
+# macOS / Linux — pipeline skills and the canonical spine
 for skill in skills/animelegends/*/; do
   ln -s "$(pwd)/$skill" "$HOME/.claude/skills/$(basename $skill)"
 done
+for skill in skills/*/; do
+  case "$skill" in skills/animelegends/) continue ;; esac
+  [ -f "$skill/SKILL.md" ] && ln -s "$(pwd)/$skill" "$HOME/.claude/skills/$(basename $skill)"
+done
 
 # Windows (PowerShell, elevated)
+Get-ChildItem -Directory skills | Where-Object { $_.Name -ne 'animelegends' -and (Test-Path (Join-Path $_.FullName 'SKILL.md')) } | ForEach-Object {
+  New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\$($_.Name)" -Target $_.FullName
+}
 Get-ChildItem -Directory skills\animelegends | ForEach-Object {
   New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\$($_.Name)" -Target $_.FullName
 }
