@@ -4,14 +4,14 @@ description: Addy Osmani's agent-skills 0.6.19 - 26 production engineering skill
 metadata:
   source: https://github.com/addyosmani/agent-skills
   version: 0.6.19
-  vendored: C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills
+  vendored: ${SKILLS_VENDOR:-$HOME/.claude/skills-vendor}/addyosmani-agent-skills/skills
 ---
 
 # Addy Osmani agent-skills
 
 26 lifecycle skills. Bodies are **not** in the catalog - read the file for the one you need:
 
-    C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills\<name>\SKILL.md
+    ${SKILLS_VENDOR:-$HOME/.claude/skills-vendor}/addyosmani-agent-skills/skills/<name>/SKILL.md
 
 Codex, Claude Code and Grok each have this installed as a managed plugin. This router is the
 OpenCode equivalent; it exists so one harness does not carry 26 extra catalog entries.
