@@ -55,7 +55,10 @@ The loop stops when any of these is true:
    or a product call. Stop, state the exact decision and your recommendation.
 4. **The next action is ambiguous.** Stop. An ambiguous `next:` is a PLAN failure, and continuing
    makes it worse.
-5. **Two consecutive units produced no change in the judge's output.** That is spinning. Stop.
+5. **Two consecutive attempts at the same unit produced no change in the judge's output.**
+   That is spinning, and only that unit is stuck. A unit that passes is done, whatever its output
+   looks like, so several units verified by one unchanged test suite are not stagnation — they are
+   three finished units. Stop only when the same unit has failed twice with nothing moving.
 
 ## Escalation boundary
 
