@@ -55,7 +55,14 @@ if (Test-Path (Join-Path $SourcesDir '.git')) {
 # 3. Symlink every skill
 Write-Cyan "→ Linking skills into $SkillsDir"
 $linked = 0
-$skillSources = Get-ChildItem -Directory (Join-Path $SourcesDir 'skills\animelegends')
+# The pipeline skills live under skills\animelegends; the canonical spine sits beside it. Enumerate
+# both, taking any sibling directory that contains a SKILL.md rather than a hardcoded list.
+$spineRoot = Join-Path $SourcesDir 'skills'
+$skillSources = @(
+    Get-ChildItem -Directory (Join-Path $spineRoot 'animelegends') -ErrorAction SilentlyContinue
+    Get-ChildItem -Directory $spineRoot -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne 'animelegends' -and (Test-Path (Join-Path $_.FullName 'SKILL.md')) }
+)
 foreach ($skill in $skillSources) {
     $target = Join-Path $SkillsDir $skill.Name
 

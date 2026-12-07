@@ -55,6 +55,27 @@ for skill_dir in "$SOURCES_DIR"/skills/animelegends/*/; do
   linked=$((linked + 1))
 done
 
+# 3b. Link the canonical skill spine. Its members are siblings of skills/animelegends, so this
+# walks any sibling directory that actually contains a SKILL.md instead of keeping a list that
+# drifts the next time a skill is added.
+for skill_dir in "$SOURCES_DIR"/skills/*/; do
+  skill_name="$(basename "$skill_dir")"
+  [ "$skill_name" = "animelegends" ] && continue
+  [ -f "$skill_dir/SKILL.md" ] || continue
+  target="$SKILLS_DIR/$skill_name"
+
+  if [ -L "$target" ]; then
+    rm "$target"
+  elif [ -e "$target" ]; then
+    color_red "  ✗ $skill_name exists and is not a symlink — skipping (manual conflict resolution required)"
+    continue
+  fi
+
+  ln -s "$skill_dir" "$target"
+  color_green "  ✓ $skill_name"
+  linked=$((linked + 1))
+done
+
 if [ "$linked" -eq 0 ]; then
   color_red "No skills linked. Check $SOURCES_DIR/skills/animelegends/ exists and has contents."
   exit 1

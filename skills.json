@@ -12,7 +12,13 @@
         "gen-director",
         "remotion-composer",
         "publish-orchestrator",
-        "grimoire-keeper"
+        "grimoire-keeper",
+        "agent-loop",
+        "agent-skills",
+        "ambition",
+        "outside-judge",
+        "pstack",
+        "spec-spine"
       ]
     }
   ]
